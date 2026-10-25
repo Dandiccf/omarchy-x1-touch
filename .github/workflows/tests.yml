@@ -17,3 +17,6 @@ jobs:
         run: /usr/bin/python3 -m unittest discover -s tests -v
       - name: Check Python syntax
         run: /usr/bin/python3 -m py_compile backend/*.py scripts/*.py
+
+      - name: Check system locale selection
+        run: node tests/test-locale.js

@@ -12,6 +12,7 @@ Item {
     property bool saving: false
     property string action: ""
     property string phase: "idle"
+    property string messageCode: ""
     property string message: "Select a finger to get started."
     property string result: ""
     property int passed: 0
@@ -41,7 +42,7 @@ Item {
             if (event.type === "error") { result = "error"; message = event.message }
             return
         }
-        if (event.message) message = event.message
+        if (event.message) { message = event.message; messageCode = event.code || "" }
         if (event.type === "phase") {
             phase = event.code
             if (event.stages !== undefined) stages = event.stages
@@ -66,6 +67,7 @@ Item {
         passed = 0; stages = 0; elapsed = 0
         terminalEvent = false
         recentEvents = []
+        messageCode = "authorizing"
         message = "Requesting access to the reader…"
         limit = kind === "enroll" ? preferences.enrollTimeout : preferences.verifyTimeout
         var command = ["/usr/bin/python", "-u", helper, kind, "--finger", finger, "--timeout", String(limit)]
@@ -76,6 +78,7 @@ Item {
     function cancel() {
         if (!busy) return
         phase = "cancelling"
+        messageCode = "cancelling"
         message = "Releasing the reader…"
         operation.signal(15)
         cancelDeadline.restart()

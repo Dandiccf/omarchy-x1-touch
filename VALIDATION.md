@@ -37,3 +37,9 @@ driver version supports a device. See the README compatibility table.
 
 Tests do not silently enroll or delete real fingerprints. Authentication badges
 report configuration, not end-to-end sudo or lock-screen tests.
+
+## 0.3.0 translation update — 2026-10-25
+
+32 Python tests (including all 13 catalog/placeholder checks), 18 JavaScript locale cases, manifest validation, Python syntax, and QML lint passed. Production QML tests cover German/Arabic live switching, RTL state, unsupported-language English fallback, translated finger names/authentication state, scan-phase/progress/terminal routing, and unchanged machine finger identifiers. Legacy runs use official Omarchy 4.0.0 and 4.0.4 APIs without I18n/Translations. Disposable old-source fixtures qualify only Color references to avoid a collision introduced by the current Qt runtime.
+
+German and Arabic production-panel previews were inspected with a simulated reader. The physical hand diagram keeps its anatomical order while surrounding controls mirror. No fingerprint reader was claimed, and no fingerprints, authentication configuration, or preferences were changed for these tests. Existing physical validation limits above remain applicable. Native-speaker review and exhaustive visual review in every language remain open quality work.

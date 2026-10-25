@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 Item {
     id: root
@@ -8,7 +9,7 @@ Item {
     property bool success: false
     property bool failed: false
     property real sweep: 0
-    readonly property color ink: failed ? Color.urgent : Color.accent
+    readonly property color ink: failed ? Commons.Color.urgent : Commons.Color.accent
     implicitWidth: 220
     implicitHeight: 240
 
