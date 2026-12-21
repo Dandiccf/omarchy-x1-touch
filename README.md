@@ -7,6 +7,29 @@ plugin ID remain stable for existing installations.
 
 ![X1 Touch on the target ThinkPad](preview.png)
 
+## X1 Touch and Omarchy 4.6
+
+Since Omarchy 4.6, **Omarchy sets up fingerprints itself**: *Setup → Security →
+Fingerprint* installs the packages, enrolls the next free finger, confirms it
+with a test touch, and turns on fingerprint authentication for sudo, Polkit and
+the lock screen, all behind one authorization prompt. For setup and adding
+fingers, use Omarchy.
+
+X1 Touch is for **managing** what is enrolled, which Omarchy does not offer:
+
+- see which fingers are enrolled;
+- enroll a specific finger rather than the next free one;
+- test one specific finger at any time;
+- remove a single finger (Omarchy's removal deletes every fingerprint, the
+  authentication setup and the packages at once);
+- check the reader, driver versions and whether sudo, Polkit and the lock
+  screen use the fingerprint.
+
+X1 Touch never sets up authentication. If you only need the occasional check,
+fprintd's own commands do the same without a plugin:
+`fprintd-list $USER`, `fprintd-verify -f right-thumb` and
+`fprintd-delete $USER -f right-thumb`.
+
 ## What it does
 
 - Shows the current user's enrolled fingers in a visual left/right selector.
@@ -26,7 +49,7 @@ progress line represents elapsed time, not fingerprint quality.
 
 ## Requirements
 
-- Omarchy 4.x with the Quickshell plugin system (developed on 4.0.4).
+- Omarchy 4.x with the Quickshell plugin system (developed on 4.0.4, checked on 4.6.1).
 - One reader exposed by fprintd, with a working driver for its exact hardware ID.
 - Existing working `fprintd` and `libfprint`/`libfprint-git` installation.
 - `/usr/bin/python`, `python-gobject`, GTK/GLib introspection, and `pacman`.
@@ -183,6 +206,14 @@ From the installed plugin or a source checkout:
 
 This removes the plugin, launcher and icon. Existing fingerprints, authentication
 configuration and your preferences are retained.
+
+A launcher registered by version 0.1.0 has no ownership marker, so the
+uninstaller leaves it in place and reports it as preserved. Remove it yourself
+if it is the X1 Touch entry:
+
+```bash
+rm ~/.local/share/applications/x1-touch.desktop ~/.local/share/icons/hicolor/scalable/apps/x1-touch.svg
+```
 
 If you did not register the optional launcher, `omarchy plugin remove
 io.github.dandiccf.x1-touch` also removes the standard plugin checkout.
