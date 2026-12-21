@@ -15,7 +15,9 @@ ShellRoot {
         if (++attempts > 60) throw new Error("QML flow timed out")
         if (phase === 0) {
           if (strings.nativeAvailable) {
-            languageControl = Qt.createQmlObject('import QtQuick; import qs.Commons as C; QtObject { function setLanguage(code) { C.I18n.setLanguage(code) } }', testRoot)
+            // Omarchy 4.6 reads the language from a file (OMARCHY_LANGUAGE_FILE in tests)
+            // instead of offering I18n.setLanguage().
+            languageControl = Qt.createQmlObject('import QtQuick; import Quickshell; import Quickshell.Io; import qs.Commons as C; QtObject { property FileView file: FileView { path: Quickshell.env("OMARCHY_LANGUAGE_FILE"); atomicWrites: true; printErrors: false } function setLanguage(code) { if (typeof C.I18n.setLanguage === "function") C.I18n.setLanguage(code); else file.setText(code + "\\n") } }', testRoot)
             languageControl.setLanguage(Quickshell.env("PLUGIN_TEST_LANGUAGE") || "de")
           }
           phase++; return

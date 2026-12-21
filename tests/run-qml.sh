@@ -10,7 +10,7 @@ ln -s "$shell_source/Commons" "$fixture_dir/Commons"
 ln -s "$shell_source/Ui" "$fixture_dir/Ui"
 cp "$root/tests/qml-ui.qml" "$fixture_dir/test.qml"
 mkdir -p "$fixture_dir/config/omarchy"
-LC_ALL=de_AT.UTF-8 LC_MESSAGES=fr_FR.UTF-8 LANG=es_ES.UTF-8 XDG_CONFIG_HOME="$fixture_dir/config" XDG_STATE_HOME="$fixture_dir/state" QT_QPA_PLATFORM=wayland timeout 15 qs -p "$fixture_dir/test.qml" --no-color >"$fixture_dir/test.log" 2>&1 || {
+OMARCHY_LANGUAGE_FILE="$fixture_dir/language" LC_ALL=de_AT.UTF-8 LC_MESSAGES=fr_FR.UTF-8 LANG=es_ES.UTF-8 XDG_CONFIG_HOME="$fixture_dir/config" XDG_STATE_HOME="$fixture_dir/state" QT_QPA_PLATFORM=wayland timeout 15 qs -p "$fixture_dir/test.qml" --no-color >"$fixture_dir/test.log" 2>&1 || {
   cat "$fixture_dir/test.log"; exit 1;
 }
 if rg -q 'FAIL:|TypeError|ReferenceError|Failed to load configuration' "$fixture_dir/test.log" || ! rg -q 'PASS:' "$fixture_dir/test.log"; then
